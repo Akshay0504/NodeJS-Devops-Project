@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Auth Container -->
+  <div id="authContainer" class="container">
+    <div class="auth-box">
+      <h1>Review App</h1>
+      
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active">
+        <h2>Login</h2>
+        <input type="text" id="loginUsername" placeholder="Username" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p class="toggle-text">
+          Don't have an account? <a href="#" onclick="toggleForms()">Register</a>
+        </p>
+        <div id="loginError" class="error-message"></div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form">
+        <h2>Register</h2>
+        <input type="text" id="regUsername" placeholder="Username" required>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+        <button type="submit">Register</button>
+        <p class="toggle-text">
+          Already have an account? <a href="#" onclick="toggleForms()">Login</a>
+        </p>
+        <div id="registerError" class="error-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Container -->
+  <div id="dashboardContainer" class="container" style="display: none;">
+    <div class="dashboard">
+      <div class="header">
+        <h1>Welcome, <span id="welcomeUsername"></span>!</h1>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+
+      <!-- Add Review Section -->
+      <div class="review-form-section">
+        <h2>Add a Review</h2>
+        <form id="reviewForm">
+          <input type="text" id="reviewTitle" placeholder="Review Title" maxlength="255" required>
+          <textarea id="reviewContent" placeholder="Write your review here..." rows="5" required></textarea>
+          <div class="rating-container">
+            <label>Rating:</label>
+            <select id="reviewRating" required>
+              <option value="">Select Rating</option>
+              <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option value="4">⭐⭐⭐⭐ Very Good</option>
+              <option value="3">⭐⭐⭐ Good</option>
+              <option value="2">⭐⭐ Fair</option>
+              <option value="1">⭐ Poor</option>
+            </select>
+          </div>
+          <button type="submit">Submit Review</button>
+          <div id="reviewError" class="error-message"></div>
+          <div id="reviewSuccess" class="success-message"></div>
+        </form>
+      </div>
+
+      <!-- Reviews List Section -->
+      <div class="reviews-section">
+        <h2>Your Reviews</h2>
+        <div id="reviewsList" class="reviews-list">
+          <p class="loading">Loading reviews...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
